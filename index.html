@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Signal digest — Week 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ch:#1C1C1C;--wh:#FFFFFF;--mint:#7EFFC6;--org:#F67035;--cit:#FDB447;--sky:#1848B3;--lav:#945DE2;
+  --i800:#2A2A2A;--i700:#3D3D3D;--i600:#5A5A5A;--i500:#7A7A7A;--i400:#A3A3A3;--i300:#C7C7C7;--i200:#E2E2E2;
+  --fs:Inter,Arial,sans-serif;--fm:'Noto Sans Mono','Courier New',monospace;--ease:cubic-bezier(0.2,0,0,1);
+}
+html,body{background:var(--ch);color:#fff;font-family:var(--fs);-webkit-font-smoothing:antialiased;font-size:14px;}
+body{min-height:100vh;}
+::selection{background:var(--mint);color:var(--ch);}
+
+/* CHROME */
+.chrome{position:sticky;top:0;z-index:50;background:rgba(28,28,28,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--i800);}
+.ci{max-width:1240px;margin:0 auto;padding:13px 40px;display:flex;align-items:center;gap:20px;}
+.cmark svg{width:20px;height:20px;display:block;}
+.cdiv{width:1px;height:16px;background:var(--i700);}
+.bc{display:flex;align-items:center;gap:8px;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--i400);}
+.bc .here{color:#fff;}.bc .sep{color:var(--i600);}
+.csp{flex:1;}
+.cta{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--i300);padding:7px 13px;border-radius:999px;border:1px solid var(--i700);background:transparent;cursor:pointer;transition:all 120ms var(--ease);}
+.cta:hover{color:var(--mint);border-color:var(--mint);}
+.av{width:30px;height:30px;border-radius:999px;background:linear-gradient(135deg,#34786A,#449A88);color:var(--ch);display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--fs);}
+
+/* PAGE */
+.page{max-width:1240px;margin:0 auto;padding:48px 40px 96px;}
+
+/* EDITORIAL VOICE — top */
+.voice-top{
+  padding:20px 0 28px;
+  border-bottom:1px solid var(--i800);
+  margin-bottom:0;
+}
+.voice-line{
+  font:400 14px var(--fm);
+  color:var(--i400);
+  letter-spacing:.01em;
+  line-height:1.65;
+}
+.voice-line + .voice-line{margin-top:4px;}
+.voice-line em{font-style:normal;color:var(--i300);}
+
+/* HEADER */
+.hg{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:32px 0 28px;border-bottom:1px solid var(--i800);margin-bottom:8px;}
+.ey{font:500 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--i400);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.dot{width:6px;height:6px;border-radius:999px;background:var(--mint);position:relative;}
+.dot::before{content:"";position:absolute;inset:-4px;border-radius:999px;background:var(--mint);opacity:.3;animation:pulse 2.4s ease infinite;}
+@keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+h1{font-size:clamp(36px,4.5vw,58px);font-weight:500;line-height:1.02;letter-spacing:-.025em;color:#fff;}
+h1 em{font-style:normal;color:var(--mint);}
+.meta{display:flex;flex-direction:column;gap:5px;text-align:right;font:12px var(--fm);color:var(--i400);letter-spacing:.04em;}
+.mr{display:flex;gap:6px;justify-content:flex-end;}.ml{color:var(--i500);}.mv{color:var(--i200);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0 32px;border-bottom:1px solid var(--i800);margin-bottom:40px;}
+.stat{padding:0 18px;border-left:1px solid var(--i800);}
+.stat:first-child{border-left:0;padding-left:0;}
+.sn{font:500 38px var(--fs);line-height:1;letter-spacing:-.025em;color:#fff;margin-bottom:6px;display:flex;align-items:baseline;gap:5px;}
+.sn.urg{color:var(--org);}
+.sn .dlt{font:500 10px var(--fm);color:var(--mint);}
+.stat-label{font:500 10px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--i400);}
+.stat-sub{font:10px var(--fm);letter-spacing:.06em;color:var(--i600);margin-top:3px;}
+
+/* FILTERS */
+.filters{display:flex;align-items:center;gap:6px;padding:20px 0 18px;}
+.fil{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--i400);padding:6px 13px;border-radius:999px;border:1px solid var(--i800);background:transparent;cursor:pointer;transition:all 120ms var(--ease);}
+.fil:hover{color:#fff;border-color:var(--i600);}
+.fil[aria-pressed="true"]{color:var(--ch);background:#fff;border-color:#fff;}
+.fil .cnt{font-size:10px;opacity:.7;}
+.fil[aria-pressed="true"] .cnt{opacity:.55;}
+.fsp{flex:1;}
+.sort{font:500 10px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--i500);}
+
+/* FEED */
+.feed{display:flex;flex-direction:column;border-top:1px solid var(--i800);}
+.sig{position:relative;display:grid;grid-template-columns:100px 1fr 220px;gap:26px;padding:26px 22px 26px 0;border-bottom:1px solid var(--i800);cursor:pointer;transition:background 160ms var(--ease);align-items:start;}
+.sig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rc,var(--i700));transition:width 160ms var(--ease);}
+.sig:hover{background:rgba(255,255,255,.018);}
+.sig:hover::before,.sig.open::before{width:5px;}
+.sig.open{background:rgba(255,255,255,.025);}
+.sig[data-tier="critical"]{--rc:var(--org);}
+.sig[data-tier="champion"]{--rc:#B784F7;}
+.sig[data-tier="warm"]{--rc:var(--cit);}
+.sig[data-tier="new"]{--rc:var(--sky);}
+.sig.act{background:rgba(126,255,198,.025);}
+.sig.act::before{background:var(--mint);}
+.sig.dis{opacity:.32;pointer-events:none;}
+.sig.dis .sc,.sig.dis .se{text-decoration:line-through;text-decoration-color:var(--i500);}
+
+/* RAIL */
+.rail{padding-left:32px;display:flex;flex-direction:column;gap:7px;align-items:flex-start;}
+.tier{display:inline-flex;align-items:center;gap:5px;font:600 9px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--rc);padding:3px 0;}
+.tdot{width:5px;height:5px;border-radius:1px;background:var(--rc);}
+.idx{font:500 10px var(--fm);color:var(--i600);letter-spacing:.06em;}
+
+/* BODY */
+.body{min-width:0;}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px;}
+.sc{font:600 21px var(--fs);letter-spacing:-.015em;color:#fff;line-height:1.2;}
+.sv{font:500 10px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--i500);}
+
+/* ICP HOVER */
+.icp-wrap{position:relative;display:inline-block;}
+.icp{font:600 10px var(--fm);color:var(--mint);letter-spacing:.04em;padding:2px 6px;border:1px solid rgba(126,255,198,.25);border-radius:3px;cursor:default;user-select:none;}
+.icp.mid{color:var(--cit);border-color:rgba(253,180,71,.25);}
+.icp-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#222;border:1px solid var(--i700);border-radius:7px;padding:12px 14px;width:230px;z-index:99;opacity:0;pointer-events:none;transition:opacity 140ms var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.5);}
+.icp-wrap:hover .icp-tip{opacity:1;}
+.icp-tip-title{font:600 9px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--i400);margin-bottom:10px;}
+.icp-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.icp-bar-label{font:500 10px var(--fm);color:var(--i400);width:76px;flex-shrink:0;}
+.icp-bar-track{flex:1;height:3px;background:var(--i700);border-radius:2px;}
+.icp-bar-fill{height:3px;border-radius:2px;background:var(--mint);}
+.icp-bar-fill.mid{background:var(--cit);}
+.icp-total{font:600 11px var(--fm);color:#fff;margin-top:8px;padding-top:8px;border-top:1px solid var(--i700);}
+
+.se{font:14px/1.55 var(--fs);color:var(--i300);margin:0;max-width:54ch;}
+.se b{color:#fff;font-weight:500;}
+
+/* EXPANDED DETAIL */
+.det{grid-column:2/3;overflow:hidden;max-height:0;transition:max-height 360ms var(--ease),margin 360ms var(--ease),opacity 240ms var(--ease);opacity:0;}
+.sig.open .det{max-height:800px;margin-top:20px;opacity:1;}
+.di{padding-top:18px;border-top:1px dashed var(--i800);display:grid;gap:20px;}
+.sec{display:grid;grid-template-columns:126px 1fr;gap:20px;}
+.sl2{font:500 9px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--i500);padding-top:2px;}
+.sb{font:14px/1.6 var(--fs);color:var(--i200);}
+.sb em{font-style:normal;color:var(--mint);background:rgba(126,255,198,.07);padding:0 3px;border-radius:2px;}
+.tps{list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;}
+.tps li{display:grid;grid-template-columns:14px 1fr;gap:10px;font:14px/1.5 var(--fs);color:var(--i200);list-style:none;}
+.tps li::before{content:"→";font-family:var(--fm);color:var(--mint);font-size:12px;line-height:1.6;}
+.src{display:inline-flex;align-items:center;gap:5px;font:10px var(--fm);color:var(--i400);letter-spacing:.04em;border-bottom:1px solid var(--i700);padding-bottom:1px;}
+.src+.src{margin-left:12px;}
+
+/* ACTION COL */
+.action{display:flex;flex-direction:column;gap:10px;align-items:flex-end;padding-top:4px;}
+.agt{font:10px var(--fm);color:var(--i500);letter-spacing:.04em;}
+.rec{width:100%;text-align:left;background:transparent;border:1px solid var(--i700);border-radius:7px;padding:11px 13px;cursor:pointer;transition:all 160ms var(--ease);display:flex;flex-direction:column;gap:4px;color:inherit;font-family:inherit;}
+.rec:hover{border-color:var(--mint);background:rgba(126,255,198,.04);}
+.rl{font:500 9px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--i500);}
+.rt{font:500 13px/1.3 var(--fs);color:var(--mint);display:flex;align-items:flex-start;gap:6px;}
+.arr{font-family:var(--fm);transition:transform 160ms var(--ease);margin-top:1px;flex-shrink:0;}
+.rec:hover .arr{transform:translateX(2px);}
+.ras{display:flex;gap:5px;width:100%;justify-content:flex-end;}
+.ra{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--i700);background:transparent;color:var(--i400);cursor:pointer;transition:all 120ms var(--ease);font:14px var(--fm);padding:0;}
+.ra:hover{color:#fff;border-color:var(--i500);}
+.ra.app:hover{color:var(--ch);background:var(--mint);border-color:var(--mint);}
+.ss{font:500 9px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);display:none;align-items:center;gap:5px;}
+.sig.act .ss{display:inline-flex;}
+.sig.act .rec{display:none;}
+.ck{width:13px;height:13px;border-radius:999px;background:var(--mint);color:var(--ch);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;}
+
+.more{text-align:center;padding:20px 0 0;font:500 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--i600);}
+
+/* WEEK BRIEF — static, sits between stats and filters */
+.week-brief{
+  padding:24px 0 26px;
+  border-bottom:1px solid var(--i800);
+}
+.wb-label{font:600 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:10px;}
+.wb-body{font:15px/1.65 var(--fs);color:var(--i400);}
+.wb-body em{font-style:normal;color:var(--i200);}
+
+/* WEEK SUMMARY BLOCK — dynamic, appears after interaction */
+.week-summary{
+  margin-top:48px;
+  padding:28px 32px;
+  border:1px solid var(--i800);
+  border-left:3px solid var(--mint);
+  border-radius:0 8px 8px 0;
+  background:rgba(126,255,198,.03);
+  display:none;
+}
+.week-summary.visible{display:block;}
+.ws-label{font:600 9px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ws-label::after{content:"";flex:1;height:1px;background:rgba(126,255,198,.15);}
+.ws-body{font:14px/1.7 var(--fs);color:var(--i300);}
+.ws-body em{font-style:normal;color:#fff;}
+.ws-kicker{font:500 12px var(--fm);color:var(--i500);letter-spacing:.04em;margin-top:12px;padding-top:12px;border-top:1px solid var(--i800);}
+.ws-kicker em{color:var(--mint);font-style:normal;}
+
+/* EDITORIAL VOICE — bottom */
+.voice-bottom{
+  margin-top:32px;
+  padding-top:24px;
+  border-top:1px dashed var(--i800);
+}
+.voice-kicker{
+  font:400 13px var(--fm);
+  color:var(--i500);
+  letter-spacing:.02em;
+  line-height:1.6;
+}
+.voice-kicker em{font-style:normal;color:var(--i400);}
+
+/* FOOTER */
+.footer{margin-top:56px;padding-top:32px;border-top:1px solid var(--i800);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.fn{font:10px var(--fm);color:var(--i500);letter-spacing:.06em;line-height:1.7;text-transform:uppercase;}
+.fn b{color:var(--i300);font-weight:500;}
+.fc{text-align:right;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+.fct{font:14px/1.5 var(--fs);color:var(--i400);max-width:320px;}
+.bm{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--fs);padding:9px 16px;border-radius:999px;background:var(--mint);color:var(--ch);border:0;cursor:pointer;transition:background 120ms var(--ease);}
+.bm:hover{background:#B7FFDD;}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--mint);color:var(--ch);font:500 12px var(--fs);padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity 200ms,transform 200ms;z-index:100;display:flex;align-items:center;gap:8px;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast .ck{background:var(--ch);color:var(--mint);}
+
+@media(max-width:900px){
+  .sig{grid-template-columns:84px 1fr;}
+  .action{grid-column:2/3;align-items:flex-start;}
+  .det{grid-column:2/3;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(3){border-left:0;padding-left:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div class="ci">
+    <div class="cmark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#1C1C1C"/><g fill="#7EFFC6" transform="translate(48 200) scale(0.735)"><g transform="translate(-218 -204)"><path d="M763.2,228v-22h-109.8l-22,22v43.9l22,22h109.8v-22h-109.8v-43.9h109.8Z"/><path d="M521.6,260.9h87.9v-22h-87.9v-11h109.8v-22h-285.6v32.9h-87.9v-32.9h-22v87.9h22v-33h87.9v33h22v-65.9h54.9v65.9h22v-65.9h54.9v65.9h131.8v-22h-109.8v-11Z"/></g></g></svg>
+    </div>
+    <div class="cdiv"></div>
+    <nav class="bc"><span>Sales OS</span><span class="sep">/</span><span>Agents</span><span class="sep">/</span><span class="here">Signal digest</span></nav>
+    <div class="csp"></div>
+    <button class="cta" type="button">View archive →</button>
+    <div class="av">LV</div>
+  </div>
+</div>
+
+<main class="page">
+
+  <!-- HEADER -->
+  <header class="hg">
+    <div>
+      <div class="ey">
+        <span class="dot"></span>
+        Week 20 · May 11–17, 2026 · Advanced semiconductors
+      </div>
+      <h1>8 signals worth your look.<br/><em>3 need your move today.</em></h1>
+    </div>
+    <div class="meta">
+      <div class="mr"><span class="ml">CP</span><span class="mv">Lara Vidović</span></div>
+      <div class="mr"><span class="ml">Vertical</span><span class="mv">Adv. semiconductors</span></div>
+      <div class="mr"><span class="ml">Lead list</span><span class="mv">142 accounts watched</span></div>
+      <div class="mr"><span class="ml">Generated</span><span class="mv">Mon 06:14 CET</span></div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <div class="sn urg">3</div>
+      <div class="stat-label">Critical · act now</div>
+    </div>
+    <div class="stat">
+      <div class="sn" style="color:#B784F7">1</div>
+      <div class="stat-label">Champion · relationship play</div>
+    </div>
+    <div class="stat">
+      <div class="sn">3</div>
+      <div class="stat-label">Warm · worth a touch</div>
+    </div>
+    <div class="stat">
+      <div class="sn">€2.4M <span class="dlt">+18% wk</span></div>
+      <div class="stat-label">Moves → pipeline</div>
+      <div class="stat-sub">if you close on the 3 criticals</div>
+    </div>
+  </section>
+
+  <!-- WEEKLY BRIEF — static editorial summary -->
+  <div class="week-brief">
+    <div class="wb-label">The daily brief</div>
+    <p class="wb-body">Two deadlines: <em>Cerebras</em> (Friday, IPO) and <em>Tenstorrent</em> (Tuesday, EU RFP). One warm story: <em>Marko at Wolfspeed</em> — your old champion, new CTO.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="fil" type="button" aria-pressed="true" data-filter="all">All <span class="cnt">8</span></button>
+    <button class="fil" type="button" aria-pressed="false" data-filter="critical">Critical <span class="cnt">3</span></button>
+    <button class="fil" type="button" aria-pressed="false" data-filter="champion">Champion <span class="cnt">1</span></button>
+    <button class="fil" type="button" aria-pressed="false" data-filter="warm">Warm <span class="cnt">3</span></button>
+    <button class="fil" type="button" aria-pressed="false" data-filter="new">New <span class="cnt">1</span></button>
+    <div class="fsp"></div>
+    <span class="sort">Sorted by urgency · score</span>
+  </div>
+
+  <!-- FEED -->
+  <section class="feed" id="feed">
+
+    <!-- 01 Cerebras -->
+    <article class="sig" data-tier="critical" data-id="s1" data-company="Cerebras Systems" data-pipeline="840">
+      <div class="rail"><span class="tier">Critical · deal at risk</span><span class="idx">01 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Cerebras Systems</span>
+          <span class="sv">AI accelerators · Sunnyvale</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 91</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:94%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:88%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:95%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:90%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:86%"></div></div></div>
+              <div class="icp-total">91 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Amended S-1 filed Friday</b> — IPO roadshow in 2 weeks. Active €840K firmware-validation deal in your pipeline now sits in a freeze-risk window.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">Companies in registration period typically pause new vendor commitments for 4–8 weeks. <em>Close before Friday or expect to wait until late Q3.</em></div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Frame as risk-reduction: a signed SoW pre-roadshow is cleaner for their counsel than a pending one.</li><li>Offer milestone-based payment terms tied to Q3 delivery — eases their accounting timing.</li><li>Andrew Feldman has publicly cited "validation throughput" as the wafer-scale bottleneck — this is the deal.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">SEC EDGAR · S-1/A · 2 May</span><span class="src">HubSpot deal #2241</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">3 days ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Push for SoW signature this week <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 02 Tenstorrent -->
+    <article class="sig" data-tier="critical" data-id="s2" data-company="Tenstorrent" data-pipeline="600">
+      <div class="rail"><span class="tier">Critical · tender</span><span class="idx">02 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Tenstorrent</span>
+          <span class="sv">RISC-V AI · Toronto</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 88</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:85%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:92%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:90%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:84%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:88%"></div></div></div>
+              <div class="icp-total">88 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Selected as silicon partner</b> for the EU Chips Act sovereign-AI program — €280M public tender, RFP for design-services partners opens Tuesday.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">EU procurement rules favor partners with on-shore engineering. <em>HTEC's Belgrade + Skopje sites map cleanly</em> — most US competitors don't qualify.</div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Lead with EU presence + EUR-denominated billing — a real differentiator here.</li><li>Jim Keller has spoken publicly about "verification debt" on Wormhole — that's the pain.</li><li>Reference our work with STMicro on RISC-V toolchain validation as a parallel.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">EU Commission press · 5 May</span><span class="src">TED tender portal · opens 12 May</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">5 hours ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Request intro to Jim Keller's office <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 03 SiFive -->
+    <article class="sig" data-tier="critical" data-id="s3" data-company="SiFive" data-pipeline="380">
+      <div class="rail"><span class="tier">Critical · competitor stumble</span><span class="idx">03 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">SiFive</span>
+          <span class="sv">RISC-V cores · San Mateo</span>
+          <div class="icp-wrap">
+            <span class="icp mid">ICP 71</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill mid" style="width:72%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill mid" style="width:78%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill mid" style="width:65%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill mid" style="width:70%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill mid" style="width:68%"></div></div></div>
+              <div class="icp-total" style="color:var(--cit)">71 / 100 · P2 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Layoffs of 20% engineering</b> reported Friday — verification team disproportionately affected. Active customers (Renesas, MediaTek) likely exposed.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">SiFive's customers don't go to a competing core vendor — they bring verification in-house or to a services partner. <em>That's the wedge.</em></div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Don't mention SiFive directly — reference "core-vendor risk concentration" instead.</li><li>Renesas already on file from Wolfspeed thread — ask if they're feeling it.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">The Information · 3 May</span><span class="src">LinkedIn departure scan</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">4 days ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Warm-touch SiFive's enterprise customers <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 04 Wolfspeed -->
+    <article class="sig" data-tier="champion" data-id="s4" data-company="Wolfspeed" data-pipeline="1200">
+      <div class="rail"><span class="tier">Champion · new arrival</span><span class="idx">04 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Wolfspeed</span>
+          <span class="sv">SiC power · NC, USA</span>
+          <div class="icp-wrap">
+            <span class="icp" style="color:#B784F7;border-color:rgba(183,132,247,.25)">ICP 94</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:96%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:92%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:94%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:98%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:90%"></div></div></div>
+              <div class="icp-total">94 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Marko Petrović appointed CTO</b> — joins from Infineon Munich, where he ran power-IC engineering and was your champion on the 2024 BMS engagement.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why this tier</div><div class="sb">No deal at immediate risk — but first 90 days = budget reset. Marko knows the HTEC delivery model and personally signed off on the €1.2M Infineon BMS validation rig. A congratulations note now is relationship capital, not urgency.</div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Reference the Infineon SiC validation rig — you built it with his deputy Anja.</li><li>Wolfspeed's Mohawk Valley fab ramp is hitting yield issues per Q1 call — offer test-bench acceleration.</li><li>Ask about the rumored Renesas joint venture — qualifies the timeline.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">LinkedIn · 4h ago</span><span class="src">Wolfspeed PR · 06 May</span><span class="src">HubSpot · prior contact</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">2 days ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Draft congratulations + Infineon BMS rig callback <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <div class="more">↓  4 more signals below</div>
+
+    <!-- 05 Lightmatter -->
+    <article class="sig" data-tier="warm" data-id="s5" data-company="Lightmatter" data-pipeline="500">
+      <div class="rail"><span class="tier">Warm · funding event</span><span class="idx">05 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Lightmatter</span>
+          <span class="sv">Photonic compute · Boston</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 86</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:88%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:84%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:82%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:90%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:85%"></div></div></div>
+              <div class="icp-total">86 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Closed $400M Series D at $4.4B</b> — led by T. Rowe Price. Funds tagged for Passage interconnect productization and a second tape-out partner.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">"Second tape-out partner" is the signal — explicitly hiring outside their existing GlobalFoundries lane. HTEC's photonics-test bench experience matches.</div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Nick Harris's all-hands deck listed "test infrastructure" as a hiring priority.</li><li>Connect through Maja Stojanović — she ran the 2023 PIC validation work at Ayar.</li><li>Avoid leading with cost — at this valuation, speed wins.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">TechCrunch · 6 May</span><span class="src">Crunchbase · funding round</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">1 day ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Warm intro through Maja Stojanović <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 06 Astera -->
+    <article class="sig" data-tier="warm" data-id="s6" data-company="Astera Labs" data-pipeline="320">
+      <div class="rail"><span class="tier">Warm · earnings</span><span class="idx">06 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Astera Labs</span>
+          <span class="sv">Connectivity · Santa Clara</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 82</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:80%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:85%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:86%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:78%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:82%"></div></div></div>
+              <div class="icp-total">82 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>CEO flagged "FPGA validation throughput" as a Q3 risk</b> on yesterday's earnings call — exact phrase used twice. Stock dipped 6% on the comment.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">When a CEO names a bottleneck on a public call, board pressure converts it to a budgeted line item within ~4 weeks. <em>Be the call they take.</em></div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Lead with the exact phrase — "we heard you on the FPGA throughput call".</li><li>Offer a 2-week diagnostic — a low-commitment yes for a public-co CFO.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">Q1 earnings call transcript</span><span class="src">Seeking Alpha · 6 May</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">17 hours ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Cold email referencing the call <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 07 Ayar -->
+    <article class="sig" data-tier="warm" data-id="s7" data-company="Ayar Labs" data-pipeline="280">
+      <div class="rail"><span class="tier">Warm · hiring surge</span><span class="idx">07 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">Ayar Labs</span>
+          <span class="sv">Optical I/O · Santa Clara</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 79</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:76%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:82%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:80%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:75%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:82%"></div></div></div>
+              <div class="icp-total">79 / 100 · P2 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>40+ firmware & MLOps roles posted</b> in 7 days — 3× their 90-day baseline. Concentrated in test-automation and SiPh validation.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why now</div><div class="sb">Hiring surges of this shape map to internal capacity gaps that take 6+ months to fill organically. Outsourced delivery becomes attractive in month 2.</div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Frame as bridge capacity, not replacement — protects their hiring narrative.</li><li>The Intel-Foundry tape-out is public; align timelines.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">LinkedIn jobs · agg. 7d</span><span class="src">Levels.fyi · comp data</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">1 day ago</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Send capacity-bridge one-pager <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+    <!-- 08 SkyWater -->
+    <article class="sig" data-tier="new" data-id="s8" data-company="SkyWater Technology" data-pipeline="240">
+      <div class="rail"><span class="tier">New · ICP entry</span><span class="idx">08 / 08</span></div>
+      <div class="body">
+        <div class="head">
+          <span class="sc">SkyWater Technology</span>
+          <span class="sv">Specialty foundry · Bloomington, MN</span>
+          <div class="icp-wrap">
+            <span class="icp">ICP 84</span>
+            <div class="icp-tip">
+              <div class="icp-tip-title">ICP score breakdown</div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Firmographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:86%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Technographic</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:82%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Intent</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:78%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Persona fit</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:88%"></div></div></div>
+              <div class="icp-bar-row"><span class="icp-bar-label">Engagement</span><div class="icp-bar-track"><div class="icp-bar-fill" style="width:86%"></div></div></div>
+              <div class="icp-total">84 / 100 · P1 account</div>
+            </div>
+          </div>
+        </div>
+        <p class="se"><b>Newly added to your watch list</b> — crossed ICP threshold this week after CHIPS Act award + new VP Engineering hire matching pattern of past wins.</p>
+        <div class="det"><div class="di">
+          <div class="sec"><div class="sl2">Why this fits</div><div class="sb">Specialty foundry serving DoD + automotive — same shape as your STMicro and X-FAB wins. <em>VP Engineering Riya Patel held similar role at GlobalFoundries during your 2023 engagement.</em></div></div>
+          <div class="sec"><div class="sl2">Talking points</div><div class="sb"><ul class="tps"><li>Warm-intro angle through the STMicro reference team.</li><li>CHIPS Act award means an audit obligation — process-control software is a 12-month work stream.</li></ul></div></div>
+          <div class="sec"><div class="sl2">Sources</div><div class="sb"><span class="src">CHIPS Office award · 1 May</span><span class="src">LinkedIn · VP Eng. transition</span></div></div>
+        </div></div>
+      </div>
+      <div class="action">
+        <span class="agt">just added</span>
+        <button class="rec" type="button"><span class="rl">Suggested first move (1 of 3)</span><span class="rt">Run meeting-prep on Riya Patel <span class="arr">→</span></span></button>
+        <span class="ss"><span class="ck">✓</span> Outreach drafted</span>
+        <div class="ras"><button class="ra app" type="button" aria-label="Approve">✓</button><button class="ra dis" type="button" aria-label="Dismiss">×</button></div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- WEEK SUMMARY — renders dynamically after interaction -->
+  <div class="week-summary" id="week-summary">
+    <div class="ws-label">Your week, in one paragraph</div>
+    <p class="ws-body" id="ws-body"></p>
+    <p class="ws-kicker" id="ws-kicker"></p>
+  </div>
+
+  <!-- EDITORIAL VOICE — BOTTOM -->
+  <div class="voice-bottom" id="voice-bottom">
+    <p class="voice-kicker">Next digest drops Wednesday 06:14. <em>Cerebras is the only one that won't wait.</em></p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="fn"><b>How this is built.</b><br/>Signals scored against your 142-account watchlist, weighted by ICP score, recency, and historic conversion in semis. Sources: HubSpot, Clay, Apollo, SEC, LinkedIn, earnings transcripts, EU TED, CHIPS Office.</div>
+    <div class="fc">
+      <p class="fct">Tune the radar — adjust ICP weights, exclude verticals, mute companies, or change the digest cadence.</p>
+      <button class="bm" type="button">Tune signals <span style="font-family:var(--fm)">→</span></button>
+    </div>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast"><span class="ck">✓</span><span id="toast-text">Outreach drafted</span></div>
+
+<script>
+const feed = document.getElementById('feed');
+const summaryEl = document.getElementById('week-summary');
+const wsBody = document.getElementById('ws-body');
+const wsKicker = document.getElementById('ws-kicker');
+
+const state = {};
+
+feed.addEventListener('click', e => {
+  const act = e.target.closest('.ra');
+  const rec = e.target.closest('.rec');
+  const sig = e.target.closest('.sig');
+  if (!sig) return;
+  if (act) {
+    e.stopPropagation();
+    if (act.classList.contains('app')) approve(sig);
+    if (act.classList.contains('dis')) dismiss(sig);
+    return;
+  }
+  if (rec) { e.stopPropagation(); approve(sig); return; }
+  sig.classList.toggle('open');
+});
+
+function approve(sig) {
+  if (sig.classList.contains('act')) return;
+  sig.classList.remove('dis');
+  sig.classList.add('act');
+  const id = sig.dataset.id;
+  state[id] = 'actioned';
+  const co = sig.querySelector('.sc')?.textContent || 'Signal';
+  showToast(`Outreach drafted for ${co} → ready in HubSpot`);
+  updateSummary();
+}
+
+function dismiss(sig) {
+  if (sig.classList.contains('act')) {
+    sig.classList.remove('act');
+    const id = sig.dataset.id;
+    delete state[id];
+    updateSummary();
+    return;
+  }
+  const id = sig.dataset.id;
+  if (sig.classList.contains('dis')) {
+    sig.classList.remove('dis');
+    delete state[id];
+  } else {
+    sig.classList.add('dis');
+    state[id] = 'dismissed';
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const all = document.querySelectorAll('.sig');
+  const actioned = [], dismissed = [], watching = [];
+  let pipelineActioned = 0;
+
+  all.forEach(sig => {
+    const id = sig.dataset.id;
+    const co = sig.querySelector('.sc')?.textContent || '';
+    const pl = parseInt(sig.dataset.pipeline || '0');
+    if (state[id] === 'actioned') { actioned.push(co); pipelineActioned += pl; }
+    else if (state[id] === 'dismissed') { dismissed.push(co); }
+    else { watching.push(co); }
+  });
+
+  const total = actioned.length + dismissed.length;
+  if (total === 0) { summaryEl.classList.remove('visible'); return; }
+
+  summaryEl.classList.add('visible');
+
+  // Build the paragraph
+  let para = '';
+  if (actioned.length > 0) {
+    const names = actioned.map(n => `<em>${n}</em>`).join(', ');
+    para += `You actioned ${actioned.length} outreach draft${actioned.length > 1 ? 's' : ''} (${names})`;
+    const plStr = pipelineActioned >= 1000
+      ? `€${(pipelineActioned/1000).toFixed(1)}M`
+      : `€${pipelineActioned}K`;
+    para += `, with ${plStr} in pipeline carrying a signed-shape path inside 30 days`;
+  }
+  if (watching.length > 0 && actioned.length > 0) {
+    const wnames = watching.slice(0, 3).map(n => `<em>${n}</em>`).join(', ');
+    para += `. Watching ${watching.length} (${wnames})`;
+  }
+  if (dismissed.length > 0) {
+    para += `. Passed on ${dismissed.length}`;
+  }
+  para += '.';
+
+  wsBody.innerHTML = para;
+
+  // Build the kicker — always reference the most urgent open item
+  const cerebrasActioned = state['s1'] === 'actioned';
+  let kicker = '';
+  if (!cerebrasActioned && state['s1'] !== 'dismissed') {
+    kicker = `I'll check in Wednesday on <em>Cerebras</em> — that one's the only Friday-deadline in the set.`;
+  } else if (actioned.length >= 3) {
+    kicker = `Strong week. The Tenstorrent tender opens Tuesday — worth a second look before then.`;
+  } else {
+    kicker = `Next digest drops Wednesday 06:14.`;
+  }
+  wsKicker.innerHTML = kicker;
+}
+
+// TOAST
+let tt;
+const toast = document.getElementById('toast'), tn = document.getElementById('toast-text');
+function showToast(m) {
+  tn.textContent = m;
+  toast.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(() => toast.classList.remove('on'), 2600);
+}
+
+// FILTERS
+document.querySelectorAll('.fil').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.fil').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    const f = b.dataset.filter;
+    document.querySelectorAll('.sig').forEach(s => {
+      s.style.display = (f === 'all' || s.dataset.tier === f) ? '' : 'none';
+    });
+  });
+});
+
+// Open critical panels by default
+document.querySelectorAll('.sig[data-tier="critical"]').forEach(s => s.classList.add('open'));
+</script>
+</body>
+</html>
